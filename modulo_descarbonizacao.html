@@ -1,0 +1,1267 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Descarbonização Energética e Indústria Sustentável · CAPP-ODS</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=DM+Serif+Display&display=swap');
+
+  :root {
+    --white: #ffffff;
+    --off: #f7f7f5;
+    --gray-light: #e8e8e4;
+    --gray: #9a9a94;
+    --dark: #1a1a1a;
+    --e1: #c0392b;   /* Evidências - red */
+    --e2: #2980b9;   /* Problema - blue */
+    --e3: #8e44ad;   /* Soluções - purple */
+    --e4: #27ae60;   /* Impacto - green */
+    --amber: #F5A623;
+    --radius: 12px;
+    --shadow: 0 2px 16px rgba(0,0,0,0.08);
+    --shadow-lg: 0 8px 40px rgba(0,0,0,0.12);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--off);
+    color: var(--dark);
+    line-height: 1.6;
+  }
+
+  /* ── HEADER ── */
+  .module-header {
+    background: var(--white);
+    border-bottom: 1px solid var(--gray-light);
+    padding: 0 2rem;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    height: 60px;
+  }
+  .module-header .badge {
+    background: var(--amber);
+    color: white;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    padding: 3px 10px;
+    border-radius: 20px;
+    white-space: nowrap;
+  }
+  .module-header h1 {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--dark);
+  }
+  .module-header .meta {
+    margin-left: auto;
+    font-size: 12px;
+    color: var(--gray);
+    display: flex;
+    gap: 1.5rem;
+  }
+  .module-header .meta span { display: flex; align-items: center; gap: 4px; }
+
+  /* ── NAV TABS ── */
+  .nav-tabs {
+    background: var(--white);
+    border-bottom: 2px solid var(--gray-light);
+    display: flex;
+    overflow-x: auto;
+    padding: 0 2rem;
+    gap: 0;
+  }
+  .nav-tab {
+    padding: 14px 24px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--gray);
+    cursor: pointer;
+    border: none;
+    background: none;
+    border-bottom: 3px solid transparent;
+    margin-bottom: -2px;
+    white-space: nowrap;
+    transition: all .2s;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .nav-tab:hover { color: var(--dark); }
+  .nav-tab.active { color: var(--dark); font-weight: 600; }
+  .nav-tab[data-etapa="1"].active { border-bottom-color: var(--e1); }
+  .nav-tab[data-etapa="2"].active { border-bottom-color: var(--e2); }
+  .nav-tab[data-etapa="3"].active { border-bottom-color: var(--e3); }
+  .nav-tab[data-etapa="4"].active { border-bottom-color: var(--e4); }
+  .nav-tab[data-etapa="quiz"].active { border-bottom-color: var(--amber); }
+  .nav-tab[data-etapa="plano"].active { border-bottom-color: #e67e22; }
+  .tab-num {
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    font-size: 11px;
+    font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+    color: white;
+  }
+  .nav-tab[data-etapa="1"] .tab-num { background: var(--e1); }
+  .nav-tab[data-etapa="2"] .tab-num { background: var(--e2); }
+  .nav-tab[data-etapa="3"] .tab-num { background: var(--e3); }
+  .nav-tab[data-etapa="4"] .tab-num { background: var(--e4); }
+  .nav-tab[data-etapa="quiz"] .tab-num { background: var(--amber); }
+  .nav-tab[data-etapa="plano"] .tab-num { background: #e67e22; }
+
+  /* ── SECTIONS ── */
+  .section { display: none; padding: 2rem; max-width: 960px; margin: 0 auto; }
+  .section.active { display: block; animation: fadeIn .3s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* ── ETAPA HERO ── */
+  .etapa-hero {
+    border-radius: var(--radius);
+    padding: 2rem 2.5rem;
+    margin-bottom: 2rem;
+    color: white;
+    position: relative;
+    overflow: hidden;
+  }
+  .etapa-hero::after {
+    content: '';
+    position: absolute;
+    right: -40px; top: -40px;
+    width: 200px; height: 200px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.08);
+  }
+  .etapa-hero.e1 { background: var(--e1); }
+  .etapa-hero.e2 { background: var(--e2); }
+  .etapa-hero.e3 { background: var(--e3); }
+  .etapa-hero.e4 { background: var(--e4); }
+  .etapa-hero .etapa-label { font-size: 11px; font-weight: 700; letter-spacing: 2px; opacity: .75; margin-bottom: .5rem; text-transform: uppercase; }
+  .etapa-hero h2 { font-size: 28px; font-weight: 700; margin-bottom: .5rem; }
+  .etapa-hero p { opacity: .88; font-size: 14px; max-width: 600px; }
+  .etapa-hero .hero-meta { display: flex; gap: 1.5rem; margin-top: 1.2rem; }
+  .etapa-hero .hero-meta span {
+    background: rgba(255,255,255,0.18);
+    border-radius: 20px;
+    padding: 4px 14px;
+    font-size: 12px;
+    font-weight: 600;
+  }
+
+  /* ── OBJECTIVES ── */
+  .obj-list {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+    box-shadow: var(--shadow);
+  }
+  .obj-list h3 { font-size: 13px; font-weight: 700; letter-spacing: 1px; color: var(--gray); text-transform: uppercase; margin-bottom: 1rem; }
+  .obj-item { display: flex; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--gray-light); align-items: flex-start; }
+  .obj-item:last-child { border-bottom: none; padding-bottom: 0; }
+  .obj-dot { width: 8px; height: 8px; border-radius: 50%; margin-top: 6px; flex-shrink: 0; }
+  .e1 .obj-dot { background: var(--e1); }
+  .obj-item p { font-size: 14px; color: var(--dark); }
+
+  /* ── CONTENT CARDS ── */
+  .card {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+    margin-bottom: 1.2rem;
+    box-shadow: var(--shadow);
+  }
+  .card h3 { font-size: 16px; font-weight: 600; margin-bottom: .75rem; }
+  .card p { font-size: 14px; color: #444; line-height: 1.7; margin-bottom: .75rem; }
+  .card p:last-child { margin-bottom: 0; }
+  .card.accent-left { border-left: 4px solid var(--e1); }
+  .card.accent-left-e2 { border-left: 4px solid var(--e2); }
+  .card.accent-left-e3 { border-left: 4px solid var(--e3); }
+  .card.accent-left-e4 { border-left: 4px solid var(--e4); }
+
+  /* ── STAT GRID ── */
+  .stat-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin-bottom: 1.5rem; }
+  .stat-card {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 1.2rem;
+    text-align: center;
+    box-shadow: var(--shadow);
+  }
+  .stat-card .stat-val { font-size: 28px; font-weight: 700; color: var(--e1); font-family: 'DM Serif Display'; }
+  .stat-card .stat-label { font-size: 11px; color: var(--gray); margin-top: 4px; line-height: 1.4; }
+
+  /* ── FLIP CARDS ── */
+  .flip-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1.5rem; }
+  .flip-card { perspective: 1000px; height: 180px; cursor: pointer; }
+  .flip-inner { position: relative; width: 100%; height: 100%; transition: transform .5s; transform-style: preserve-3d; }
+  .flip-card.flipped .flip-inner { transform: rotateY(180deg); }
+  .flip-front, .flip-back {
+    position: absolute; width: 100%; height: 100%;
+    backface-visibility: hidden;
+    border-radius: var(--radius);
+    display: flex; align-items: center; justify-content: center;
+    padding: 1.2rem;
+    text-align: center;
+  }
+  .flip-front { background: var(--e2); color: white; flex-direction: column; gap: .5rem; box-shadow: var(--shadow); }
+  .flip-front h4 { font-size: 15px; font-weight: 600; }
+  .flip-front p { font-size: 12px; opacity: .8; }
+  .flip-back { background: var(--white); transform: rotateY(180deg); box-shadow: var(--shadow-lg); font-size: 13px; color: #333; line-height: 1.6; }
+  .flip-hint { font-size: 10px; color: rgba(255,255,255,.6); margin-top: 8px; }
+
+  /* ── SOLUTIONS GRID ── */
+  .sol-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-bottom: 1.5rem; }
+  .sol-col h4 {
+    font-size: 11px; font-weight: 700; letter-spacing: 1.5px;
+    text-transform: uppercase; margin-bottom: .75rem;
+    padding-bottom: .5rem;
+    border-bottom: 2px solid;
+  }
+  .sol-col.eco h4 { color: var(--e3); border-color: var(--e3); }
+  .sol-col.tec h4 { color: var(--e2); border-color: var(--e2); }
+  .sol-col.soc h4 { color: var(--e4); border-color: var(--e4); }
+  .sol-item {
+    background: var(--white);
+    border-radius: 8px;
+    padding: .75rem 1rem;
+    margin-bottom: .5rem;
+    font-size: 13px;
+    color: #444;
+    box-shadow: var(--shadow);
+  }
+
+  /* ── REFLECTION CARDS ── */
+  .refl-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1.5rem; }
+  .refl-card {
+    background: #f0e6f6;
+    border-radius: var(--radius);
+    padding: 1.5rem;
+    box-shadow: var(--shadow);
+  }
+  .refl-card .refl-tag { font-size: 10px; font-weight: 700; letter-spacing: 1.5px; color: var(--e3); text-transform: uppercase; margin-bottom: .5rem; }
+  .refl-card h4 { font-size: 15px; font-weight: 600; color: var(--e3); margin-bottom: .75rem; }
+  .refl-card p { font-size: 13px; color: #555; line-height: 1.6; }
+  .refl-card textarea {
+    width: 100%; margin-top: .75rem;
+    border: 1px solid #d4b8e0;
+    border-radius: 8px;
+    padding: .75rem;
+    font-family: inherit;
+    font-size: 13px;
+    resize: vertical;
+    min-height: 80px;
+    background: white;
+    color: var(--dark);
+  }
+  .refl-card textarea:focus { outline: none; border-color: var(--e3); }
+
+  /* ── SINCRONA BLOCK ── */
+  .sincrona-block {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+    box-shadow: var(--shadow);
+    border-top: 4px solid var(--e2);
+  }
+  .sincrona-block.obrig { border-top-color: var(--e4); }
+  .sincrona-tag {
+    display: inline-block;
+    font-size: 10px; font-weight: 700; letter-spacing: 1px;
+    padding: 3px 12px; border-radius: 20px;
+    margin-bottom: .75rem;
+    text-transform: uppercase;
+  }
+  .sincrona-tag.opc { background: #dbeafe; color: var(--e2); }
+  .sincrona-tag.obr { background: #dcfce7; color: #166534; }
+  .sincrona-block h3 { font-size: 17px; font-weight: 700; margin-bottom: .5rem; }
+  .sincrona-block .meta { font-size: 12px; color: var(--gray); margin-bottom: 1rem; }
+  .q-item { background: var(--off); border-radius: 8px; padding: 1rem 1.2rem; margin-bottom: .75rem; }
+  .q-item .q-label { font-size: 11px; font-weight: 700; color: var(--e2); letter-spacing: 1px; margin-bottom: .4rem; text-transform: uppercase; }
+  .q-item.obr .q-label { color: var(--e4); }
+  .q-item p { font-size: 13px; color: #333; line-height: 1.6; font-style: italic; }
+
+  /* ── SESSION BLOCKS ── */
+  .session-timeline { margin-bottom: 1.5rem; }
+  .session-block {
+    display: flex; gap: 1rem;
+    margin-bottom: .75rem;
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 1rem 1.2rem;
+    box-shadow: var(--shadow);
+    align-items: flex-start;
+  }
+  .session-time {
+    background: var(--e4);
+    color: white;
+    border-radius: 8px;
+    padding: 4px 10px;
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .session-block h4 { font-size: 14px; font-weight: 600; margin-bottom: .25rem; }
+  .session-block p { font-size: 13px; color: #555; line-height: 1.5; }
+
+  /* ── COMPETENCIES ── */
+  .comp-bar {
+    display: flex; flex-wrap: wrap; gap: .5rem;
+    margin-top: 1rem; padding-top: 1rem;
+    border-top: 1px solid var(--gray-light);
+  }
+  .comp-tag {
+    font-size: 11px; font-weight: 600;
+    padding: 3px 10px; border-radius: 20px;
+    border: 1.5px solid currentColor;
+  }
+
+  /* ── QUIZ ── */
+  .quiz-intro {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+    box-shadow: var(--shadow);
+    text-align: center;
+  }
+  .quiz-intro h2 { font-size: 22px; font-weight: 700; margin-bottom: .5rem; }
+  .quiz-intro p { font-size: 14px; color: var(--gray); }
+  .quiz-container { display: none; }
+  .quiz-container.active { display: block; animation: fadeIn .3s; }
+  .quiz-card {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 2rem;
+    box-shadow: var(--shadow-lg);
+    margin-bottom: 1rem;
+  }
+  .quiz-etapa-label {
+    display: inline-block;
+    font-size: 10px; font-weight: 700; letter-spacing: 1px;
+    padding: 3px 12px; border-radius: 20px; margin-bottom: 1rem;
+    text-transform: uppercase; color: white;
+  }
+  .quiz-q { font-size: 17px; font-weight: 600; margin-bottom: 1.5rem; line-height: 1.5; }
+  .quiz-options { display: flex; flex-direction: column; gap: .6rem; }
+  .quiz-opt {
+    padding: .9rem 1.2rem;
+    border-radius: 8px;
+    border: 2px solid var(--gray-light);
+    cursor: pointer;
+    font-size: 14px;
+    transition: all .2s;
+    background: var(--off);
+  }
+  .quiz-opt:hover { border-color: var(--amber); background: #fff9ec; }
+  .quiz-opt.correct { border-color: #27ae60; background: #f0fff4; color: #166534; font-weight: 600; }
+  .quiz-opt.wrong { border-color: #e74c3c; background: #fff5f5; color: #c0392b; }
+  .quiz-feedback {
+    margin-top: 1rem; padding: 1rem 1.2rem;
+    border-radius: 8px; font-size: 13px; display: none;
+  }
+  .quiz-feedback.show { display: block; }
+  .quiz-feedback.correct-fb { background: #f0fff4; color: #166534; border: 1px solid #86efac; }
+  .quiz-feedback.wrong-fb { background: #fff5f5; color: #c0392b; border: 1px solid #fca5a5; }
+  .quiz-nav { display: flex; gap: 1rem; margin-top: 1rem; justify-content: space-between; align-items: center; }
+  .quiz-progress { font-size: 12px; color: var(--gray); }
+  .btn {
+    padding: .7rem 1.5rem;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    transition: all .2s;
+  }
+  .btn-primary { background: var(--amber); color: white; }
+  .btn-primary:hover { background: #e09510; }
+  .btn-secondary { background: var(--gray-light); color: var(--dark); }
+  .btn-secondary:hover { background: #d0d0cc; }
+  .btn-start { padding: .8rem 2rem; border-radius: 8px; border: none; cursor: pointer; font-family: inherit; font-size: 15px; font-weight: 600; background: var(--amber); color: white; transition: all .2s; }
+  .btn-start:hover { background: #e09510; transform: translateY(-1px); }
+  .quiz-etapa-tabs { display: flex; gap: .5rem; margin-bottom: 1.5rem; flex-wrap: wrap; }
+  .quiz-etapa-btn {
+    padding: .5rem 1rem; border-radius: 20px; border: none; cursor: pointer;
+    font-size: 12px; font-weight: 600; transition: all .2s;
+    background: var(--gray-light); color: var(--gray);
+  }
+  .quiz-etapa-btn.active { color: white; }
+  .quiz-etapa-btn[data-q="e1"].active { background: var(--e1); }
+  .quiz-etapa-btn[data-q="e2"].active { background: var(--e2); }
+  .quiz-etapa-btn[data-q="e3"].active { background: var(--e3); }
+  .quiz-etapa-btn[data-q="e4"].active { background: var(--e4); }
+  .quiz-score {
+    background: var(--white); border-radius: var(--radius); padding: 2rem;
+    text-align: center; box-shadow: var(--shadow-lg); display: none;
+  }
+  .quiz-score.show { display: block; animation: fadeIn .5s; }
+  .quiz-score .score-val { font-size: 52px; font-weight: 700; color: var(--amber); font-family: 'DM Serif Display'; }
+  .quiz-score h3 { font-size: 20px; font-weight: 600; margin: .5rem 0; }
+  .quiz-score p { color: var(--gray); font-size: 14px; }
+
+  /* ── PLANO ── */
+  .plano-hero {
+    background: linear-gradient(135deg, #e67e22, #f39c12);
+    border-radius: var(--radius);
+    padding: 2rem 2.5rem;
+    color: white;
+    margin-bottom: 2rem;
+  }
+  .plano-hero h2 { font-size: 26px; font-weight: 700; margin-bottom: .4rem; }
+  .plano-hero p { opacity: .88; font-size: 14px; }
+  .plano-role {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+    margin-bottom: 1rem;
+    box-shadow: var(--shadow);
+    border-left: 4px solid #e67e22;
+  }
+  .plano-role h4 { font-size: 13px; font-weight: 700; color: #e67e22; letter-spacing: .5px; margin-bottom: .75rem; }
+  .plano-input-row { display: flex; gap: .75rem; align-items: flex-start; }
+  .plano-input-row span { font-size: 13px; color: #555; padding-top: .5rem; white-space: nowrap; }
+  .plano-input-row input {
+    flex: 1; border: 1.5px solid var(--gray-light); border-radius: 8px;
+    padding: .6rem .9rem; font-family: inherit; font-size: 13px; color: var(--dark);
+    transition: border-color .2s;
+  }
+  .plano-input-row input:focus { outline: none; border-color: #e67e22; }
+  .plano-porque { font-size: 12px; color: var(--gray); margin: .4rem 0 .4rem 0; }
+  .plano-btn-wrap { text-align: center; margin-top: 1.5rem; }
+  .btn-save {
+    padding: .8rem 2.5rem; border-radius: 8px; border: none; cursor: pointer;
+    font-family: inherit; font-size: 15px; font-weight: 600;
+    background: #e67e22; color: white; transition: all .2s;
+  }
+  .btn-save:hover { background: #d35400; transform: translateY(-1px); }
+  .plano-saved {
+    display: none; background: #f0fff4; border: 1px solid #86efac;
+    border-radius: var(--radius); padding: 1rem 1.5rem;
+    color: #166534; font-size: 14px; text-align: center; margin-top: 1rem;
+  }
+  .plano-saved.show { display: block; animation: fadeIn .3s; }
+
+  /* ── PARADOX BOX ── */
+  .paradox-box {
+    background: #fff3cd;
+    border: 1px solid #ffc107;
+    border-radius: var(--radius);
+    padding: 1.2rem 1.5rem;
+    margin-bottom: 1.2rem;
+  }
+  .paradox-box strong { color: #856404; font-size: 14px; }
+  .paradox-box p { font-size: 13px; color: #555; margin-top: .4rem; line-height: 1.6; }
+
+  /* ── DATA HIGHLIGHT ── */
+  .data-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin-bottom: 1.5rem; }
+  .data-chip {
+    background: var(--white); border-radius: var(--radius); padding: 1.2rem;
+    text-align: center; box-shadow: var(--shadow);
+  }
+  .data-chip .dval { font-size: 26px; font-weight: 700; color: var(--e1); font-family: 'DM Serif Display'; line-height: 1.1; }
+  .data-chip .dlabel { font-size: 11px; color: var(--gray); margin-top: 5px; line-height: 1.4; }
+
+  /* ── REFLEXÃO DATO ── */
+  .dato-box {
+    background: linear-gradient(135deg, #fff9ec, #fff3dc);
+    border-radius: var(--radius);
+    padding: 1.2rem 1.5rem;
+    margin-bottom: 1.2rem;
+    border-left: 4px solid var(--amber);
+  }
+  .dato-box .dato-label { font-size: 10px; font-weight: 700; letter-spacing: 1.5px; color: var(--amber); margin-bottom: .4rem; text-transform: uppercase; }
+  .dato-box p { font-size: 13px; color: #555; line-height: 1.6; font-style: italic; }
+
+  /* ── PORTUGAL BOX ── */
+  .pt-box {
+    background: #eaf6ea;
+    border-radius: var(--radius);
+    padding: 1.2rem 1.5rem;
+    margin-bottom: 1.2rem;
+    border-left: 4px solid var(--e4);
+  }
+  .pt-box .pt-label { font-size: 11px; font-weight: 700; color: var(--e4); letter-spacing: .5px; margin-bottom: .4rem; }
+  .pt-box p { font-size: 13px; color: #333; line-height: 1.6; }
+
+  /* ── CANVAS ── */
+  .canvas-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 1rem; margin-bottom: 1rem;
+  }
+  .canvas-cell {
+    background: var(--off);
+    border-radius: 8px;
+    padding: 1rem;
+    border: 1.5px dashed var(--gray-light);
+  }
+  .canvas-cell h5 { font-size: 11px; font-weight: 700; color: var(--gray); text-transform: uppercase; letter-spacing: 1px; margin-bottom: .5rem; }
+  .canvas-cell textarea {
+    width: 100%; border: none; background: transparent;
+    font-family: inherit; font-size: 13px; color: var(--dark);
+    resize: vertical; min-height: 70px;
+  }
+  .canvas-cell textarea:focus { outline: none; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 700px) {
+    .stat-grid, .data-row { grid-template-columns: 1fr 1fr; }
+    .sol-grid { grid-template-columns: 1fr; }
+    .flip-grid, .refl-grid, .canvas-grid { grid-template-columns: 1fr; }
+    .module-header .meta { display: none; }
+    .section { padding: 1rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="module-header">
+  <span class="badge">CAPP-ODS · T3</span>
+  <h1>Descarbonização Energética e Indústria Sustentável</h1>
+  <div class="meta">
+    <span>⏱ 13–14h</span>
+    <span>📋 4 Etapas</span>
+    <span>🎯 13 Competências</span>
+  </div>
+</header>
+
+<!-- NAV TABS -->
+<nav class="nav-tabs">
+  <button class="nav-tab active" data-etapa="1" onclick="showSection('e1',this)"><span class="tab-num">1</span> Evidências</button>
+  <button class="nav-tab" data-etapa="2" onclick="showSection('e2',this)"><span class="tab-num">2</span> O Problema</button>
+  <button class="nav-tab" data-etapa="3" onclick="showSection('e3',this)"><span class="tab-num">3</span> Soluções</button>
+  <button class="nav-tab" data-etapa="4" onclick="showSection('e4',this)"><span class="tab-num">4</span> Impacto</button>
+  <button class="nav-tab" data-etapa="quiz" onclick="showSection('quiz',this)"><span class="tab-num" style="background:var(--amber)">Q</span> Quizzes</button>
+  <button class="nav-tab" data-etapa="plano" onclick="showSection('plano',this)"><span class="tab-num" style="background:#e67e22">✎</span> Plano de Ação</button>
+</nav>
+
+<!-- ══════════════════════════════════════════
+     ETAPA 1 · EVIDÊNCIAS
+══════════════════════════════════════════ -->
+<section class="section active" id="e1">
+
+  <div class="etapa-hero e1">
+    <div class="etapa-label">Etapa 1 · Autoaprendizagem</div>
+    <h2>Evidências</h2>
+    <p>Explore os principais dados que fundamentam o debate sobre descarbonização energética, tanto no contexto global como em Portugal.</p>
+    <div class="hero-meta">
+      <span>⏱ 3 horas</span>
+      <span>📖 Assíncrona</span>
+      <span>💻 Plataforma NAU</span>
+    </div>
+  </div>
+
+  <div class="obj-list">
+    <h3>Objetivos de aprendizagem</h3>
+    <div class="obj-item"><div class="obj-dot" style="background:var(--e1)"></div><p>Identificar dados-chave sobre o estado da energia e das emissões globais</p></div>
+    <div class="obj-item"><div class="obj-dot" style="background:var(--e1)"></div><p>Reconhecer o papel do setor energético nas emissões de gases com efeito de estufa</p></div>
+    <div class="obj-item"><div class="obj-dot" style="background:var(--e1)"></div><p>Compreender o contexto português e as metas de descarbonização</p></div>
+    <div class="obj-item"><div class="obj-dot" style="background:var(--e1)"></div><p>Reconhecer desigualdades no acesso a energia limpa e os seus impactos sociais</p></div>
+  </div>
+
+  <!-- ODS 7 + definição -->
+  <div class="card accent-left">
+    <h3>O que é a descarbonização energética?</h3>
+    <p>A descarbonização energética é o processo de redução progressiva das emissões de carbono associadas à produção e consumo de energia, substituindo combustíveis fósseis por fontes renováveis e melhorando a eficiência energética em todos os setores da economia.</p>
+    <p>O ODS 7 — <em>Energia Acessível e Limpa</em> — é central para esta transformação: sem energia limpa, não é possível avançar nas áreas da saúde, educação, economia digital e ação climática.</p>
+  </div>
+
+  <!-- Stats -->
+  <div class="data-row">
+    <div class="data-chip"><div class="dval">685M</div><div class="dlabel">pessoas sem acesso a eletricidade (2022)</div></div>
+    <div class="data-chip"><div class="dval">2,3B</div><div class="dlabel">sem combustíveis de cozinha limpos</div></div>
+    <div class="data-chip"><div class="dval">3,2M</div><div class="dlabel">mortes anuais por poluição do ar interior</div></div>
+    <div class="data-chip"><div class="dval">73%</div><div class="dlabel">das emissões globais de GEE vêm da energia</div></div>
+  </div>
+
+  <!-- Paradox -->
+  <div class="paradox-box">
+    <strong>Paradoxo da energia</strong>
+    <p>As populações que menos contribuem para a poluição ambiental — geralmente localizadas em países em desenvolvimento — são as que mais sofrem com a falta de acesso à energia. Enquanto grandes emissores de poluentes desfrutam de abundância energética, comunidades de baixa emissão enfrentam dificuldades para suprir necessidades básicas.</p>
+  </div>
+
+  <!-- Dado para reflexão -->
+  <div class="dato-box">
+    <div class="dato-label">Dado para reflexão</div>
+    <p>O custo da energia solar fotovoltaica caiu 90% entre 2010 e 2023. Hoje, é a fonte de eletricidade mais barata da história humana em muitas regiões do mundo.</p>
+  </div>
+
+  <!-- Portugal -->
+  <div class="pt-box">
+    <div class="pt-label">🇵🇹 Portugal em 2023</div>
+    <p>Mais de 60% da eletricidade produzida em Portugal veio de fontes renováveis. A meta para 2030 é atingir 85% de eletricidade renovável — um dos objetivos mais ambiciosos da Europa.</p>
+  </div>
+
+  <!-- Indústria e emissões -->
+  <div class="card accent-left">
+    <h3>O papel da indústria nas emissões</h3>
+    <p>A indústria é responsável por cerca de 23% das emissões globais de GEE. Setores como o cimento, o aço e a química são particularmente difíceis de descarbonizar — as chamadas <em>hard-to-abate sectors</em> — porque os seus processos de produção dependem intrinsecamente do calor a alta temperatura ou de reações químicas que libertam CO₂.</p>
+    <p>A descarbonização industrial exige uma combinação de eletrificação de processos, hidrogénio verde, captura e armazenamento de carbono (CCS) e economia circular.</p>
+  </div>
+
+  <!-- Quadro regulatório -->
+  <div class="card accent-left">
+    <h3>Quadro regulatório: Europa e Portugal</h3>
+    <p><strong>Pacote Fit for 55 (UE):</strong> Conjunto de legislação europeia com o objetivo de reduzir as emissões de GEE em pelo menos 55% até 2030 face aos valores de 1990, incluindo a revisão do Sistema de Comércio de Licenças de Emissão (CELE) e o mecanismo de ajustamento carbónico nas fronteiras (CBAM).</p>
+    <p><strong>PNEC 2030 (Portugal):</strong> O Plano Nacional Energia e Clima define metas nacionais de redução de emissões, incorporação de renováveis e eficiência energética, alinhadas com os compromissos europeus e o Acordo de Paris.</p>
+    <p><strong>RNC 2050:</strong> O Roteiro para a Neutralidade Carbónica estabelece o caminho para Portugal atingir a neutralidade climática em 2050, com implicações diretas para todos os setores económicos, incluindo a indústria e os serviços públicos.</p>
+  </div>
+
+  <div class="comp-bar">
+    <span class="comp-tag" style="color:var(--e1)">1.1 Valorizar o DS</span>
+    <span class="comp-tag" style="color:var(--e1)">1.2 Apoiar a equidade</span>
+    <span class="comp-tag" style="color:var(--e1)">1.3 Valor da Natureza</span>
+    <span class="comp-tag" style="color:var(--e1)">2.1 Pensamento sistémico</span>
+    <span class="comp-tag" style="color:var(--e1)">2.2 Pensamento crítico</span>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     ETAPA 2 · O PROBLEMA
+══════════════════════════════════════════ -->
+<section class="section" id="e2">
+
+  <div class="etapa-hero e2">
+    <div class="etapa-label">Etapa 2 · Autoaprendizagem + Sessão Síncrona Opcional</div>
+    <h2>O Problema</h2>
+    <p>Compreenda as tensões sistémicas, os paradoxos tecnológicos e os riscos específicos da descarbonização em Portugal.</p>
+    <div class="hero-meta">
+      <span>⏱ 2h assíncrono</span>
+      <span>🎥 + 1h sessão opcional</span>
+    </div>
+  </div>
+
+  <!-- Flip cards — pensar a energia como sistema -->
+  <h3 style="font-size:15px;font-weight:700;margin-bottom:1rem;color:var(--dark)">Pensar a energia como sistema</h3>
+
+  <div class="flip-grid">
+    <div class="flip-card" onclick="this.classList.toggle('flipped')">
+      <div class="flip-inner">
+        <div class="flip-front" style="background:var(--e2)">
+          <h4>A rede elétrica como sistema complexo</h4>
+          <p class="flip-hint">Clique para descobrir</p>
+        </div>
+        <div class="flip-back">
+          A rede elétrica depende de infraestrutura, modelos regulatórios e comportamentos de consumo. Uma decisão num ponto do sistema propaga-se e pode contrariar investimentos noutro ponto. O impacto a curto prazo pode ser oposto ao impacto a longo prazo.
+        </div>
+      </div>
+    </div>
+    <div class="flip-card" onclick="this.classList.toggle('flipped')">
+      <div class="flip-inner">
+        <div class="flip-front" style="background:#1a6fa8">
+          <h4>O papel ambivalente da tecnologia</h4>
+          <p class="flip-hint">Clique para descobrir</p>
+        </div>
+        <div class="flip-back">
+          Smart grids, IA e plataformas de gestão otimizam a transição. Mas os centros de dados podem consumir, em 2030, tanta energia quanto alguns países europeus. A digitalização tem a sua própria pegada energética.
+        </div>
+      </div>
+    </div>
+    <div class="flip-card" onclick="this.classList.toggle('flipped')">
+      <div class="flip-inner">
+        <div class="flip-front" style="background:#145e8a">
+          <h4>O que pode correr mal em Portugal?</h4>
+          <p class="flip-hint">Clique para descobrir</p>
+        </div>
+        <div class="flip-back">
+          Pobreza energética nas famílias portuguesas, dependência energética externa, descarbonização industrial desigual e metas de 2030/2050 cada vez menos alcançáveis sem uma transição justa e acelerada.
+        </div>
+      </div>
+    </div>
+    <div class="flip-card" onclick="this.classList.toggle('flipped')">
+      <div class="flip-inner">
+        <div class="flip-front" style="background:#0d4d73">
+          <h4>Tensões e trade-offs</h4>
+          <p class="flip-hint">Clique para descobrir</p>
+        </div>
+        <div class="flip-back">
+          A transição energética pode criar novos conflitos: competição pelo uso do solo (solar vs. agrícola), impactos visuais e acústicos (eólica), dependência de minerais críticos (lítio, cobalto), e riscos de deslocalização industrial para regiões sem regulação ambiental.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card accent-left-e2">
+    <h3>Pobreza energética em Portugal</h3>
+    <p>A pobreza energética afeta cerca de 20% das famílias portuguesas — a incapacidade de garantir condições adequadas de aquecimento, arrefecimento e iluminação nos seus lares. Este fenómeno está estreitamente ligado a habitações com fraca eficiência energética, rendimentos baixos e preços de energia elevados.</p>
+    <p>A transição para energia limpa deve ser <em>justa</em>: não pode aprofundar as desigualdades existentes nem criar novos excluídos. A Administração Pública tem um papel fundamental na conceção de políticas e tarifas sociais que protejam os mais vulneráveis.</p>
+  </div>
+
+  <div class="card accent-left-e2">
+    <h3>Dependência energética externa</h3>
+    <p>Portugal importa cerca de 65% da energia que consome, maioritariamente sob a forma de petróleo e gás natural. Esta dependência tem custos económicos, riscos geopolíticos (agravados pela guerra na Ucrânia) e consequências ambientais significativas.</p>
+    <p>O desenvolvimento das renováveis representa não apenas uma oportunidade ambiental mas também uma estratégia de segurança energética e soberania nacional.</p>
+  </div>
+
+  <!-- Sessão Síncrona Opcional -->
+  <div class="sincrona-block">
+    <span class="sincrona-tag opc">Sessão Síncrona · Opcional · 1 hora</span>
+    <h3>Debate: Tensões e escolhas difíceis</h3>
+    <div class="meta">Facilitada pelo mentor · máx. 25 participantes · formato de discussão em grupo</div>
+
+    <div class="q-item">
+      <div class="q-label">Questão 1</div>
+      <p>«Um município decide instalar painéis solares em todos os edifícios públicos. Que outros pontos do sistema energético local são afetados? Identifique pelo menos 3 consequências — positivas e negativas — não imediatamente óbvias.»</p>
+    </div>
+    <div class="q-item">
+      <div class="q-label">Questão 2</div>
+      <p>«Uma empresa anuncia que é 100% verde porque compra certificados de energia renovável. Que perguntas faria para avaliar esta afirmação? O que é que os certificados garantem — e o que não garantem?»</p>
+    </div>
+    <div class="q-item">
+      <div class="q-label">Questão 3</div>
+      <p>«Se o custo da eletricidade duplicasse em dois anos por razões geopolíticas, quais seriam os impactos sociais mais graves em Portugal? Que medidas preventivas poderia a Administração Pública tomar?»</p>
+    </div>
+  </div>
+
+  <div class="comp-bar">
+    <span class="comp-tag" style="color:var(--e2)">2.1 Pensamento sistémico</span>
+    <span class="comp-tag" style="color:var(--e2)">2.2 Pensamento crítico</span>
+    <span class="comp-tag" style="color:var(--e2)">2.3 Identificar problemas</span>
+    <span class="comp-tag" style="color:var(--e2)">2.4 Transição digital</span>
+    <span class="comp-tag" style="color:var(--e2)">3.1 Future thinking</span>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     ETAPA 3 · SOLUÇÕES
+══════════════════════════════════════════ -->
+<section class="section" id="e3">
+
+  <div class="etapa-hero e3">
+    <div class="etapa-label">Etapa 3 · Autoaprendizagem + Autorreflexão</div>
+    <h2>Soluções</h2>
+    <p>Identifique, analise e reflita sobre soluções concretas no domínio da descarbonização energética e da indústria sustentável.</p>
+    <div class="hero-meta">
+      <span>⏱ 3 horas</span>
+      <span>📖 Assíncrona</span>
+      <span>✍️ Diário de autorreflexão</span>
+    </div>
+  </div>
+
+  <!-- Soluções grid -->
+  <h3 style="font-size:15px;font-weight:700;margin-bottom:1rem">Soluções por dimensão</h3>
+  <div class="sol-grid">
+    <div class="sol-col eco">
+      <h4>Económicas</h4>
+      <div class="sol-item">Compras públicas de energia 100% renovável</div>
+      <div class="sol-item">Financiamento via PPP e fundos europeus (PRR)</div>
+      <div class="sol-item">Tarifas sociais de energia bem desenhadas</div>
+      <div class="sol-item">Eliminação gradual de subsídios a combustíveis fósseis</div>
+      <div class="sol-item">Tributação carbónica e preço do carbono</div>
+    </div>
+    <div class="sol-col tec">
+      <h4>Tecnológicas</h4>
+      <div class="sol-item">Sistemas de gestão de energia em edifícios públicos</div>
+      <div class="sol-item">Autoconsumo coletivo — comunidades de energia (Lei 15/2022)</div>
+      <div class="sol-item">IA para otimização do consumo energético</div>
+      <div class="sol-item">Hidrogénio verde para setores difíceis de descarbonizar</div>
+      <div class="sol-item">Armazenamento de energia em baterias de grande escala</div>
+    </div>
+    <div class="sol-col soc">
+      <h4>Sociais</h4>
+      <div class="sol-item">Literacia energética para cidadãos e funcionários públicos</div>
+      <div class="sol-item">Comunidades de energia em zonas de pobreza energética</div>
+      <div class="sol-item">Formação de trabalhadores dos setores em transição</div>
+      <div class="sol-item">Participação pública no planeamento energético territorial</div>
+    </div>
+  </div>
+
+  <div class="card accent-left-e3">
+    <h3>O papel da Administração Pública</h3>
+    <p>A AP pode atuar como <strong>agente estratégico</strong> na descarbonização a vários níveis: como consumidora direta de energia (edifícios, frota, equipamentos); como reguladora e legisladora que define os enquadramentos da transição; como promotora de políticas públicas que criam incentivos e removem barreiras; e como mobilizadora de recursos financeiros europeus e nacionais.</p>
+    <p>A eficiência energética dos edifícios públicos, a eletrificação das frotas de veículos da AP e a contratação pública verde são três alavancas de ação imediata.</p>
+  </div>
+
+  <div class="card accent-left-e3">
+    <h3>Boas práticas internacionais</h3>
+    <p><strong>Dinamarca:</strong> Passou de 0% para 57% de energia eólica na rede elétrica em 40 anos, através de uma combinação de política pública consistente, modelos cooperativos de propriedade e investimento em I&D.</p>
+    <p><strong>Alemanha (Energiewende):</strong> Programa de transição energética que combina eficiência, renováveis e saída do carvão, com forte componente de participação comunitária — apesar dos desafios de implementação e custo.</p>
+    <p><strong>Marrocos:</strong> O complexo solar de Noor (Ouarzazate) é um dos maiores do mundo, tornando Marrocos exportador líquido de energia renovável e modelo de cooperação energética euro-africana.</p>
+  </div>
+
+  <!-- Diário de autorreflexão -->
+  <h3 style="font-size:15px;font-weight:700;margin:1.5rem 0 1rem">Diário de Autorreflexão</h3>
+  <p style="font-size:13px;color:var(--gray);margin-bottom:1rem">Reflita sobre cada uma das seguintes questões com base na sua experiência profissional. As suas respostas são pessoais e não são avaliadas.</p>
+
+  <div class="refl-grid">
+    <div class="refl-card">
+      <div class="refl-tag">Reflexão 1 · Valorização</div>
+      <h4>O que já fazemos?</h4>
+      <p>Identifique uma prática no seu serviço que, mesmo sem ser explicitamente ambiental, contribui para a redução do consumo energético ou das emissões.</p>
+      <textarea placeholder="A sua reflexão..."></textarea>
+    </div>
+    <div class="refl-card">
+      <div class="refl-tag">Reflexão 2 · Pensamento sistémico</div>
+      <h4>Ligações invisíveis</h4>
+      <p>Pense numa decisão recente do seu serviço. Que impactos energéticos ou climáticos poderia ter que não foram considerados na altura?</p>
+      <textarea placeholder="A sua reflexão..."></textarea>
+    </div>
+    <div class="refl-card">
+      <div class="refl-tag">Reflexão 3 · Soluções</div>
+      <h4>Uma ideia para o meu serviço</h4>
+      <p>Escolha uma das soluções apresentadas nesta etapa. Como poderia ser aplicada, adaptada ou pilotada no contexto do seu organismo?</p>
+      <textarea placeholder="A sua reflexão..."></textarea>
+    </div>
+    <div class="refl-card">
+      <div class="refl-tag">Reflexão 4 · Adaptabilidade</div>
+      <h4>Quando algo mudou</h4>
+      <p>Pense num momento em que o seu serviço se adaptou a uma mudança inesperada relacionada com energia. Como foi gerida? O que teria feito diferente?</p>
+      <textarea placeholder="A sua reflexão..."></textarea>
+    </div>
+  </div>
+
+  <div class="card accent-left-e3" style="background:#f9f0ff">
+    <h3>Preparação da apresentação individual</h3>
+    <p>Com base nas suas reflexões desta etapa, elabore a sua apresentação individual de <strong>5 minutos</strong> para a sessão síncrona da Etapa 4. Utilize o template fornecido pelo mentor e siga a seguinte estrutura:</p>
+    <p>1. <strong>Uma evidência</strong> que o marcou (Etapa 1) &nbsp;|&nbsp; 2. <strong>Um problema</strong> que reconheceu no seu contexto (Etapa 2) &nbsp;|&nbsp; 3. <strong>Uma solução</strong> que gostaria de explorar (Etapa 3) &nbsp;|&nbsp; 4. <strong>Um compromisso</strong> concreto para os próximos 6 meses</p>
+  </div>
+
+  <div class="comp-bar">
+    <span class="comp-tag" style="color:var(--e3)">3.1 Future thinking</span>
+    <span class="comp-tag" style="color:var(--e3)">3.2 Adaptabilidade</span>
+    <span class="comp-tag" style="color:var(--e3)">3.3 Pensamento exploratório</span>
+    <span class="comp-tag" style="color:var(--e3)">4.1 Agência política</span>
+    <span class="comp-tag" style="color:var(--e3)">4.2 Ação coletiva</span>
+    <span class="comp-tag" style="color:var(--e3)">4.3 Iniciativa individual</span>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     ETAPA 4 · IMPACTO
+══════════════════════════════════════════ -->
+<section class="section" id="e4">
+
+  <div class="etapa-hero e4">
+    <div class="etapa-label">Etapa 4 · Trabalho de Grupo + Sessão Síncrona Obrigatória</div>
+    <h2>Impacto</h2>
+    <p>Transforme as aprendizagens em ação: trabalho colaborativo, apresentações e construção de um plano de compromisso energético.</p>
+    <div class="hero-meta">
+      <span>⏱ 3h trabalho de grupo</span>
+      <span>🎥 + 2h sessão obrigatória</span>
+      <span>👥 máx. 25 participantes</span>
+    </div>
+  </div>
+
+  <!-- Trabalho de grupo -->
+  <div class="card accent-left-e4">
+    <h3>Trabalho de Grupo (assíncrono · 3h)</h3>
+    <p>Em grupos de 3 elementos, elaborem uma proposta de ação concreta no domínio da descarbonização, aplicável ao contexto da Administração Pública portuguesa. A proposta deve:</p>
+    <p>① Identificar um problema ou oportunidade específica &nbsp; ② Propor uma solução ou conjunto de medidas &nbsp; ③ Identificar os atores-chave e parceiros necessários &nbsp; ④ Estimar um impacto esperado (qualitativo ou quantitativo) &nbsp; ⑤ Definir um horizonte temporal realista</p>
+    <p style="margin-top:.5rem"><em>Utilize o fórum de coordenação para comunicar com o mentor e os restantes grupos.</em></p>
+  </div>
+
+  <!-- Canvas colaborativo -->
+  <h3 style="font-size:15px;font-weight:700;margin-bottom:1rem">Canvas de Mapeamento de Práticas</h3>
+  <p style="font-size:13px;color:var(--gray);margin-bottom:1rem">Utilize este canvas durante a sessão síncrona — Bloco 1 — para mapear as práticas do seu serviço.</p>
+  <div class="canvas-grid">
+    <div class="canvas-cell">
+      <h5>O que fazemos</h5>
+      <textarea placeholder="Práticas atuais do serviço com impacto energético..."></textarea>
+    </div>
+    <div class="canvas-cell">
+      <h5>Impacto energético estimado</h5>
+      <textarea placeholder="Alto / Médio / Baixo — e porquê..."></textarea>
+    </div>
+    <div class="canvas-cell">
+      <h5>O que poderíamos fazer diferente</h5>
+      <textarea placeholder="Ideias de melhoria ou mudança..."></textarea>
+    </div>
+    <div class="canvas-cell">
+      <h5>Quem precisamos envolver</h5>
+      <textarea placeholder="Parceiros internos e externos..."></textarea>
+    </div>
+  </div>
+
+  <!-- Sessão Síncrona Obrigatória -->
+  <div class="sincrona-block obrig">
+    <span class="sincrona-tag obr">Sessão Síncrona · Obrigatória · 2 horas</span>
+    <h3>O que significa para o meu trabalho?</h3>
+    <div class="meta">Facilitada pelo mentor · máx. 25 participantes · formato de trabalho ativo</div>
+
+    <div class="session-timeline">
+      <div class="session-block">
+        <div class="session-time">15 min</div>
+        <div>
+          <h4>Abertura · Reflexão sobre aprendizagens</h4>
+          <p>«Antes deste módulo, quando pensava em descarbonização, pensava em ____. Agora, associo também ____.» O mentor regista e identifica padrões emergentes no grupo.</p>
+        </div>
+      </div>
+      <div class="session-block">
+        <div class="session-time">30 min</div>
+        <div>
+          <h4>Bloco 1 · «O que já fazemos?»</h4>
+          <p>Grupos de 3–4: mapeamento de práticas atuais com impacto energético, utilizando o canvas. Partilha em plenário.</p>
+        </div>
+      </div>
+      <div class="session-block">
+        <div class="session-time">40 min</div>
+        <div>
+          <h4>Bloco 2 · «O que poderíamos fazer diferente?»</h4>
+          <p>2–3 exemplos de referência partilhados pelo mentor (5 min). Apresentações individuais (5 min cada) e apresentações de grupo (10 min). Ponderação: 60% mentor + 40% pares.</p>
+        </div>
+      </div>
+      <div class="session-block">
+        <div class="session-time">20 min</div>
+        <div>
+          <h4>Bloco 3 · Plano de Ação Individual</h4>
+          <p>Elaboração e partilha do plano de ação individual — ver separador «Plano de Ação».</p>
+        </div>
+      </div>
+      <div class="session-block">
+        <div class="session-time">15 min</div>
+        <div>
+          <h4>Encerramento · Síntese pelo mentor</h4>
+          <p>O mentor sintetiza os principais compromissos assumidos, identifica padrões coletivos e partilha próximos passos.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Questões sessão sincrona e4 -->
+    <h4 style="font-size:14px;font-weight:700;margin-bottom:.75rem;color:var(--e4)">Questões para o debate de grupo</h4>
+    <div class="q-item obr">
+      <div class="q-label" style="color:var(--e4)">Questão de grupo</div>
+      <p>«O vosso organismo tem uma estratégia de eficiência energética? Se sim, como é implementada na prática? Se não, o que faltaria para que existisse?»</p>
+    </div>
+    <div class="q-item obr">
+      <div class="q-label" style="color:var(--e4)">Questão de reflexão individual</div>
+      <p>«Qual é a decisão mais pequena que poderia tomar na próxima semana, no âmbito das suas funções, que contribuísse para a descarbonização do seu serviço?»</p>
+    </div>
+  </div>
+
+  <div class="comp-bar">
+    <span class="comp-tag" style="color:var(--e4)">Todas as 13 competências</span>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     QUIZZES
+══════════════════════════════════════════ -->
+<section class="section" id="quiz">
+
+  <div class="quiz-intro">
+    <h2>Quizzes de Consolidação</h2>
+    <p>Verifique as suas aprendizagens em cada etapa. Cada quiz pode ser realizado no final da respetiva etapa.</p>
+    <div style="margin-top:1rem">
+      <div class="quiz-etapa-tabs" style="justify-content:center">
+        <button class="quiz-etapa-btn active" data-q="e1" onclick="showQuiz('e1',this)">Etapa 1 · Evidências</button>
+        <button class="quiz-etapa-btn" data-q="e2" onclick="showQuiz('e2',this)">Etapa 2 · O Problema</button>
+        <button class="quiz-etapa-btn" data-q="e3" onclick="showQuiz('e3',this)">Etapa 3 · Soluções</button>
+        <button class="quiz-etapa-btn" data-q="e4" onclick="showQuiz('e4',this)">Etapa 4 · Impacto</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quiz E1 -->
+  <div class="quiz-container active" id="qe1"></div>
+  <!-- Quiz E2 -->
+  <div class="quiz-container" id="qe2"></div>
+  <!-- Quiz E3 -->
+  <div class="quiz-container" id="qe3"></div>
+  <!-- Quiz E4 -->
+  <div class="quiz-container" id="qe4"></div>
+
+</section>
+
+<!-- ══════════════════════════════════════════
+     PLANO DE AÇÃO
+══════════════════════════════════════════ -->
+<section class="section" id="plano">
+
+  <div class="plano-hero">
+    <h2>O meu compromisso energético</h2>
+    <p>Plano de ação individual · Etapa 4 — para apresentar na sessão síncrona obrigatória</p>
+  </div>
+
+  <div class="plano-role">
+    <h4>Como consumidor/a de energia</h4>
+    <div class="plano-input-row">
+      <span>No próximo mês, vou</span>
+      <input type="text" placeholder="descreva a sua ação...">
+    </div>
+    <div class="plano-porque">porque...</div>
+    <input type="text" placeholder="justificação..." style="width:100%;border:1.5px solid var(--gray-light);border-radius:8px;padding:.6rem .9rem;font-family:inherit;font-size:13px">
+  </div>
+
+  <div class="plano-role">
+    <h4>Como funcionário/a público/a</h4>
+    <div class="plano-input-row">
+      <span>No próximo mês, vou</span>
+      <input type="text" placeholder="descreva a sua ação...">
+    </div>
+    <div class="plano-porque">porque...</div>
+    <input type="text" placeholder="justificação..." style="width:100%;border:1.5px solid var(--gray-light);border-radius:8px;padding:.6rem .9rem;font-family:inherit;font-size:13px">
+  </div>
+
+  <div class="plano-role">
+    <h4>Como membro de equipa</h4>
+    <div class="plano-input-row">
+      <span>No próximo mês, vou</span>
+      <input type="text" placeholder="descreva a sua ação...">
+    </div>
+    <div class="plano-porque">porque...</div>
+    <input type="text" placeholder="justificação..." style="width:100%;border:1.5px solid var(--gray-light);border-radius:8px;padding:.6rem .9rem;font-family:inherit;font-size:13px">
+  </div>
+
+  <div class="plano-role">
+    <h4>Como cidadão/ã</h4>
+    <div class="plano-input-row">
+      <span>No próximo mês, vou</span>
+      <input type="text" placeholder="descreva a sua ação...">
+    </div>
+    <div class="plano-porque">porque...</div>
+    <input type="text" placeholder="justificação..." style="width:100%;border:1.5px solid var(--gray-light);border-radius:8px;padding:.6rem .9rem;font-family:inherit;font-size:13px">
+  </div>
+
+  <div class="plano-btn-wrap">
+    <button class="btn-save" onclick="savePlano()">Guardar o meu plano</button>
+  </div>
+  <div class="plano-saved" id="planoSaved">
+    ✓ Plano guardado! Leve-o consigo para a sessão síncrona da Etapa 4.
+  </div>
+
+</section>
+
+<script>
+// ── NAV ──
+function showSection(id, btn) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+}
+
+// ── QUIZ DATA ──
+const quizData = {
+  e1: [
+    {
+      q: "Quantas pessoas no mundo não têm acesso a eletricidade (2022)?",
+      opts: ["Cerca de 100 milhões", "Cerca de 685 milhões", "Cerca de 300 milhões", "Cerca de 1,2 mil milhões"],
+      correct: 1,
+      fb: "Correto! Em 2022, cerca de 685 milhões de pessoas ainda viviam sem acesso a eletricidade, maioritariamente em África subsariana e sul da Ásia."
+    },
+    {
+      q: "Que percentagem das emissões globais de GEE provém do setor energético?",
+      opts: ["33%", "53%", "73%", "90%"],
+      correct: 2,
+      fb: "Correto! O setor energético é responsável por cerca de 73% das emissões globais de gases com efeito de estufa — o que torna a descarbonização energética absolutamente central na luta climática."
+    },
+    {
+      q: "Quantas pessoas não têm acesso a combustíveis limpos para cozinhar?",
+      opts: ["Cerca de 500 milhões", "Cerca de 1 mil milhão", "Cerca de 2,3 mil milhões", "Cerca de 4 mil milhões"],
+      correct: 2,
+      fb: "Correto! Cerca de 2,3 mil milhões de pessoas dependem de biomassa, carvão ou outros combustíveis poluentes para cozinhar, com graves consequências para a saúde — sobretudo das mulheres e crianças."
+    },
+    {
+      q: "Qual é a meta de Portugal para a percentagem de eletricidade renovável em 2030?",
+      opts: ["60%", "70%", "80%", "85%"],
+      correct: 3,
+      fb: "Correto! Portugal tem como meta atingir 85% de eletricidade renovável até 2030 — em 2023, já superava os 60%, um dos valores mais elevados da Europa."
+    }
+  ],
+  e2: [
+    {
+      q: "O que descreve o conceito de 'hard-to-abate sectors'?",
+      opts: [
+        "Setores com grande capacidade de inovação tecnológica",
+        "Setores industriais cujos processos de produção são intrinsecamente dependentes de combustíveis fósseis",
+        "Setores onde a regulação ambiental é menos exigente",
+        "Setores com acesso privilegiado a financiamento verde"
+      ],
+      correct: 1,
+      fb: "Correto! Os 'hard-to-abate sectors' incluem cimento, aço e química — setores onde a descarbonização é tecnicamente muito difícil porque os seus processos dependem de calor a alta temperatura ou de reações químicas que libertam CO₂."
+    },
+    {
+      q: "Que percentagem das famílias portuguesas é afetada pela pobreza energética?",
+      opts: ["Cerca de 5%", "Cerca de 10%", "Cerca de 20%", "Cerca de 35%"],
+      correct: 2,
+      fb: "Correto! Estima-se que cerca de 20% das famílias portuguesas se encontram em situação de pobreza energética — incapacidade de garantir condições adequadas de temperatura e iluminação nos seus lares."
+    },
+    {
+      q: "Qual é o principal risco associado à expansão dos centros de dados com IA?",
+      opts: [
+        "Aumento do desemprego tecnológico",
+        "Crescimento significativo do consumo energético que pode contrariar ganhos de eficiência",
+        "Redução da privacidade dos dados dos cidadãos",
+        "Dependência de fornecedores tecnológicos estrangeiros"
+      ],
+      correct: 1,
+      fb: "Correto! Estima-se que os centros de dados possam consumir, em 2030, tanta energia quanto alguns países europeus — um paradoxo da transição digital que a AP deve considerar nas suas decisões."
+    }
+  ],
+  e3: [
+    {
+      q: "O que são comunidades de energia, ao abrigo da Lei 15/2022?",
+      opts: [
+        "Grupos de investigação sobre energia renovável em universidades",
+        "Associações de municípios para compra conjunta de energia",
+        "Grupos de pessoas ou entidades que produzem, consomem e partilham energia renovável de forma coletiva",
+        "Redes de distribuição de energia geridas por cooperativas"
+      ],
+      correct: 2,
+      fb: "Correto! As comunidades de energia permitem que cidadãos, empresas e entidades públicas produzam e partilhem energia renovável — o autoconsumo coletivo é uma das formas mais inovadoras de democratizar a transição energética."
+    },
+    {
+      q: "Qual das seguintes NÃO é uma alavanca de ação imediata da Administração Pública na descarbonização?",
+      opts: [
+        "Eficiência energética dos edifícios públicos",
+        "Eletrificação das frotas de veículos da AP",
+        "Aprovação de legislação internacional de clima",
+        "Contratação pública verde"
+      ],
+      correct: 2,
+      fb: "Correto! A aprovação de legislação internacional de clima é uma competência dos governos nacionais e de organizações internacionais, não uma alavanca direta da AP no terreno. As outras três são ações que a AP pode implementar de forma mais imediata."
+    },
+    {
+      q: "O que caracteriza o modelo dinamarquês de transição energética?",
+      opts: [
+        "Aposta exclusiva em energia nuclear e solar",
+        "Combinação de política pública consistente, modelos cooperativos e investimento em I&D",
+        "Privatização total do setor energético",
+        "Dependência de importações de gás natural liquefeito"
+      ],
+      correct: 1,
+      fb: "Correto! A Dinamarca é um caso de referência mundial: passou de 0% para 57% de energia eólica em 40 anos, através de uma combinação de visão política de longo prazo, propriedade cooperativa e inovação tecnológica contínua."
+    }
+  ],
+  e4: [
+    {
+      q: "Qual é a ponderação da avaliação na apresentação individual da Etapa 4?",
+      opts: [
+        "100% mentor",
+        "80% mentor + 20% pares",
+        "60% mentor + 40% pares",
+        "50% mentor + 50% pares"
+      ],
+      correct: 2,
+      fb: "Correto! A avaliação é partilhada: 60% é atribuída pelo mentor e 40% pelos pares presentes na sessão síncrona — um modelo que valoriza tanto a perspetiva especializada como o olhar dos colegas."
+    },
+    {
+      q: "Qual é o propósito do Canvas de Mapeamento de Práticas no Bloco 1 da sessão síncrona?",
+      opts: [
+        "Avaliar o desempenho individual de cada participante",
+        "Identificar práticas do serviço com impacto energético e discutir melhorias",
+        "Criar um plano estratégico para os próximos 5 anos",
+        "Comparar o desempenho energético entre diferentes organismos"
+      ],
+      correct: 1,
+      fb: "Correto! O canvas serve para ancorar a discussão na realidade concreta de cada participante — partir do que já existe para imaginar o que pode mudar."
+    },
+    {
+      q: "O Plano de Ação Individual considera quantas dimensões de compromisso?",
+      opts: ["2 (profissional e pessoal)", "3 (consumidor, funcionário, cidadão)", "4 (consumidor, funcionário, membro de equipa, cidadão)", "5 (incluindo dimensão comunitária)"],
+      correct: 2,
+      fb: "Correto! O plano de ação contempla 4 dimensões: como consumidor/a de energia, como funcionário/a público/a, como membro de equipa e como cidadão/ã — reconhecendo que cada pessoa age em múltiplos papéis simultaneamente."
+    }
+  ]
+};
+
+// ── QUIZ RENDER ──
+const quizState = { e1: 0, e2: 0, e3: 0, e4: 0, answers: {e1:{}, e2:{}, e3:{}, e4:{}} };
+let activeQuiz = 'e1';
+
+function showQuiz(id, btn) {
+  document.querySelectorAll('.quiz-container').forEach(c => c.classList.remove('active'));
+  document.querySelectorAll('.quiz-etapa-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('q' + id).classList.add('active');
+  btn.classList.add('active');
+  activeQuiz = id;
+  if (!document.getElementById('q' + id).innerHTML.trim()) renderQuiz(id);
+}
+
+const etapaColors = { e1: 'var(--e1)', e2: 'var(--e2)', e3: 'var(--e3)', e4: 'var(--e4)' };
+const etapaNames = { e1: 'Etapa 1 · Evidências', e2: 'Etapa 2 · O Problema', e3: 'Etapa 3 · Soluções', e4: 'Etapa 4 · Impacto' };
+
+function renderQuiz(id) {
+  const container = document.getElementById('q' + id);
+  const questions = quizData[id];
+  let html = '';
+  questions.forEach((q, qi) => {
+    html += `
+    <div class="quiz-card" id="qcard_${id}_${qi}" style="display:${qi===0?'block':'none'}">
+      <span class="quiz-etapa-label" style="background:${etapaColors[id]}">${etapaNames[id]}</span>
+      <div class="quiz-q">${qi+1}. ${q.q}</div>
+      <div class="quiz-options">
+        ${q.opts.map((o,oi)=>`<div class="quiz-opt" id="opt_${id}_${qi}_${oi}" onclick="answerQuiz('${id}',${qi},${oi})">${o}</div>`).join('')}
+      </div>
+      <div class="quiz-feedback" id="fb_${id}_${qi}"></div>
+      <div class="quiz-nav">
+        <span class="quiz-progress">${qi+1} / ${questions.length}</span>
+        <div style="display:flex;gap:.5rem">
+          ${qi>0 ? `<button class="btn btn-secondary" onclick="navQuiz('${id}',${qi-1})">← Anterior</button>` : ''}
+          ${qi<questions.length-1 ? `<button class="btn btn-primary" onclick="navQuiz('${id}',${qi+1})">Próxima →</button>` : `<button class="btn btn-primary" onclick="showScore('${id}')">Ver resultado</button>`}
+        </div>
+      </div>
+    </div>`;
+  });
+  html += `<div class="quiz-score" id="score_${id}">
+    <div class="score-val" id="scoreval_${id}">0/${questions.length}</div>
+    <h3 id="scoretitle_${id}">Resultado</h3>
+    <p id="scoremsg_${id}"></p>
+    <button class="btn btn-primary" style="margin-top:1.5rem" onclick="resetQuiz('${id}')">Repetir quiz</button>
+  </div>`;
+  container.innerHTML = html;
+}
+
+function answerQuiz(id, qi, oi) {
+  const q = quizData[id][qi];
+  if (quizState.answers[id][qi] !== undefined) return;
+  quizState.answers[id][qi] = oi;
+  const opts = document.querySelectorAll(`[id^="opt_${id}_${qi}_"]`);
+  opts.forEach((o, i) => {
+    o.style.pointerEvents = 'none';
+    if (i === q.correct) o.classList.add('correct');
+    else if (i === oi && oi !== q.correct) o.classList.add('wrong');
+  });
+  const fb = document.getElementById(`fb_${id}_${qi}`);
+  fb.classList.add('show');
+  if (oi === q.correct) { fb.classList.add('correct-fb'); fb.textContent = '✓ ' + q.fb; }
+  else { fb.classList.add('wrong-fb'); fb.textContent = '✗ A resposta correta é: «' + q.opts[q.correct] + '». ' + q.fb; }
+}
+
+function navQuiz(id, qi) {
+  document.querySelectorAll(`[id^="qcard_${id}_"]`).forEach(c => c.style.display = 'none');
+  const card = document.getElementById(`qcard_${id}_${qi}`);
+  if (card) card.style.display = 'block';
+}
+
+function showScore(id) {
+  const questions = quizData[id];
+  let score = 0;
+  questions.forEach((q, qi) => { if (quizState.answers[id][qi] === q.correct) score++; });
+  document.getElementById(`scoreval_${id}`).textContent = score + '/' + questions.length;
+  const pct = score / questions.length;
+  document.getElementById(`scoretitle_${id}`).textContent = pct === 1 ? 'Excelente!' : pct >= .6 ? 'Bom trabalho!' : 'Continue a explorar';
+  document.getElementById(`scoremsg_${id}`).textContent = pct === 1 ? 'Respondeu corretamente a todas as questões.' : pct >= .6 ? 'Respondeu corretamente à maioria das questões. Reveja as que errou.' : 'Reveja o conteúdo desta etapa e tente novamente.';
+  document.querySelectorAll(`[id^="qcard_${id}_"]`).forEach(c => c.style.display = 'none');
+  document.getElementById(`score_${id}`).classList.add('show');
+}
+
+function resetQuiz(id) {
+  quizState.answers[id] = {};
+  document.getElementById(`score_${id}`).classList.remove('show');
+  document.getElementById('q' + id).innerHTML = '';
+  renderQuiz(id);
+}
+
+// ── PLANO ──
+function savePlano() {
+  document.getElementById('planoSaved').classList.add('show');
+  setTimeout(() => document.getElementById('planoSaved').classList.remove('show'), 4000);
+}
+
+// Init quiz e1
+renderQuiz('e1');
+</script>
+</body>
+</html>
